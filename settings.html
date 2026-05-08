@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings</title>
+   
+<!--Bootstrap icons-->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-[#F3F4F6] font-sans">
+
+    <!-- Mobile Top Navbar -->
+    <div class="md:hidden flex items-center justify-between p-4 bg-white border-b border-gray-200">
+        <div class="flex items-center gap-2">
+            <div class="bg-[#4CAF50] p-1.5 rounded-lg text-white">
+               <i class="bi bi-cart3 text-white text-2xl"></i>
+            </div>
+            <span class="font-bold text-gray-800">RetailFlow</span>
+        </div>
+        <button id="menuBtn" class="p-2 text-gray-900 hover:bg-gray-100 rounded-lg text-2xl">
+            <i class="bi bi-list"></i>
+        </button>
+    </div>
+
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar Overlay (Mobile) -->
+        <div id="overlay" class="fixed inset-0 bg-black/40 z-40 hidden md:hidden"></div>
+
+        <!-- SIDEBAR -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-white flex flex-col border-r border-gray-200 transform -translate-x-full transition-transform duration-300 ease-in-out md:translate-x-0 md:static md:inset-0">
+            <!-- Logo Section -->
+            <div class="p-6 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="bg-[#4CAF50] p-2 rounded-lg text-white">
+                      <i class="bi bi-cart3 text-white text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-800 leading-none">RetailFlow</h1>
+                        <p class="text-[10px] text-gray-500">Smart retail billing</p>
+                    </div>
+                </div>
+                <!-- Close btn for Mobile -->
+                <button id="closeBtn" class="md:hidden p-2 text-gray-400 text-2xl">
+                    <i class="bi bi-x"></i>
+                </button>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="flex-1 px-4 mt-4 space-y-2 overflow-y-auto">
+                <a href="index.html" class="flex gap-3 items-center px-4 py-3 text-gray-500 hover:rounded-lg hover:bg-[#4CAF50] hover:text-white transition-all pl-8">
+                   <i class="bi bi-columns-gap text-2xl"></i>
+                    <span class="font-medium">Dashboard</span>
+                </a>
+                <a href="products.html" class="flex gap-3 items-center px-4 py-3 text-gray-500 hover:rounded-lg hover:bg-[#4CAF50] hover:text-white transition-all pl-8">
+                   <i class="bi bi-box-seam text-2xl"></i>
+                    <span class="font-medium">Products</span>
+                </a>
+                <a href="customers.html" class="flex gap-3 items-center px-4 py-3 text-gray-500 hover:rounded-lg hover:bg-[#4CAF50] hover:text-white transition-all pl-8">
+                   <i class="bi bi-people text-2xl"></i>
+                    <span class="font-medium">Customers</span>
+                </a>
+                <a href="billings.html" class="flex gap-3 items-center px-4 py-3 text-gray-500 hover:rounded-lg hover:bg-[#4CAF50] hover:text-white transition-all pl-8">
+                   <i class="bi bi-coin text-2xl"></i>
+                    <span class="font-medium">Billing</span>
+                </a>
+                <a href="invoices.html" class="flex gap-3 items-center px-4 py-3 text-gray-500 hover:rounded-lg hover:bg-[#4CAF50] hover:text-white transition-all pl-8">
+                  <i class="bi bi-receipt text-2xl"></i>
+                    <span class="font-medium">Invoices</span>
+                </a>
+                <a href="settings.html" class="flex gap-3 items-center px-4 py-3 bg-[#4CAF50] text-white rounded-lg pl-8">
+                   <i class="bi bi-gear text-2xl"></i>
+                    <span class="font-medium">Settings</span>
+                </a>
+            </nav>
+
+            <!-- Bottom Profile -->
+            <div class="p-6 border-t border-gray-100 flex items-center gap-3">
+                <div class="w-10 h-10 bg-[#4CAF50] rounded-full flex items-center justify-center">
+                    <h1 class="font-semibold text-white">RS</h1>
+                </div>
+                <div class="min-w-0">
+                    <p class="text-sm font-bold text-gray-800 truncate">Retail Shop</p>
+                    <p class="text-xs text-gray-500">Owner</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT AREA (Placeholder) -->
+        <main class="flex-1 h-screen overflow-y-auto">
+            <div class="p-6 lg:p-10 max-w-5xl mx-auto">
+                <header class="mb-8">
+                    <h2 class="text-2xl font-bold text-gray-800">Settings</h2>
+                    <p class="text-gray-500">Manage your shop settings and preferences</p>
+                </header>
+
+                <div class="space-y-8 pb-20 lg:pb-0">
+                    <!-- Shop Information -->
+                    <section class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
+                        <h3 class="text-lg font-bold mb-6">Shop Information</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Shop Name *</label>
+                                <input type="text" placeholder="Enter your Shop name" class="w-full border border-gray-200 rounded-lg p-3 outline-none focus:ring-2 focus:ring-green-500/20 focus:border-green-500 transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Owner Name *</label>
+                                <input type="text" placeholder="Enter your owner name" class="w-full border border-gray-200 rounded-lg p-3 outline-none focus:ring-2 focus:ring-green-500/20 focus:border-green-500 transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Phone Number *</label>
+                                <input type="text" value="+91 8756489302" class="w-full border border-gray-200 rounded-lg p-3 bg-gray-50">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Email</label>
+                                <input type="email" placeholder="shop@example.com" class="w-full border border-gray-200 rounded-lg p-3 outline-none focus:ring-2 focus:ring-green-500/20 focus:border-green-500 transition-all">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Shop Address</label>
+                                <textarea rows="3" placeholder="Enter your Shop address" class="w-full border border-gray-200 rounded-lg p-3 outline-none focus:ring-2 focus:ring-green-500/20 focus:border-green-500 transition-all"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">GST Number (Optional)</label>
+                                <input type="text" value="22AAAAA0000A1Z5" class="w-full border border-gray-200 rounded-lg p-3 bg-gray-50 uppercase">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Upload Logo (Optional)</label>
+                                <div class="border-2 border-dashed border-gray-200 rounded-xl p-6 flex flex-col items-center justify-center text-gray-400 cursor-pointer hover:bg-gray-50 hover:border-green-400 transition-all group">
+                                    <i class="fas fa-upload text-xl mb-2 group-hover:text-green-500"></i>
+                                    <span class="text-xs text-center">Click to upload or drag and drop<br>PNG, JPG up to 2MB</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Tax Settings -->
+                    <section class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
+                        <h3 class="text-lg font-bold mb-6">Tax Settings</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Default GST %</label>
+                                <input type="text" value="5%" class="w-full border border-gray-200 rounded-lg p-3 bg-gray-50">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Invoice Prefix</label>
+                                <input type="text" value="INV" class="w-full border border-gray-200 rounded-lg p-3 bg-gray-50">
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Invoice Template -->
+                    <section class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
+                        <h3 class="text-lg font-bold mb-4">Invoice Template</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-4 border border-gray-100 rounded-xl bg-gray-50/50">
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Classic Template</h4>
+                                    <p class="text-sm text-gray-500">Simple and professional invoice layout</p>
+                                </div>
+                                <button class="bg-[#4f9e31] text-white px-8 py-2 rounded-lg text-sm font-bold shadow-sm">Active</button>
+                            </div>
+                            <div class="flex items-center justify-between p-4 border border-gray-100 rounded-xl">
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Modern Template</h4>
+                                    <p class="text-sm text-gray-500">Contemporary design with vibrant colors</p>
+                                </div>
+                                <button class="border border-gray-200 px-6 py-2 rounded-lg text-sm font-bold text-gray-500 hover:bg-gray-50 transition-colors">Available</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Voice Command Settings -->
+                    <section class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
+                        <h3 class="text-lg font-bold mb-6">Voice Command Settings</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Enable Voice Billing</h4>
+                                    <p class="text-sm text-gray-500">Use microphone for quick product entry</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" checked class="sr-only peer">
+                                    <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#4f9e31]"></div>
+                                </label>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Auto-save Invoices</h4>
+                                    <p class="text-sm text-gray-500">Automatically save invoices as drafts</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" checked class="sr-only peer">
+                                    <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#4f9e31]"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Appearance -->
+                    <section class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
+                        <h3 class="text-lg font-bold mb-6">Appearance</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div onclick="setMode('light')" id="lightCard" class="flex items-center justify-between p-4 border-2 border-[#4f9e31] rounded-xl cursor-pointer bg-green-50/30 transition-all">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-10 h-10 flex items-center justify-center bg-white rounded-lg shadow-sm border border-gray-100">
+                                        <i class="far fa-sun text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-800">Light Mode</h4>
+                                        <p class="text-xs text-gray-500">Clean and bright interface</p>
+                                    </div>
+                                </div>
+                                <div id="lightRadio" class="w-5 h-5 rounded-full border-[6px] border-[#4f9e31] bg-white"></div>
+                            </div>
+
+                            <div onclick="setMode('dark')" id="darkCard" class="flex items-center justify-between p-4 border-2 border-transparent bg-gray-50/50 rounded-xl cursor-pointer hover:bg-gray-100 transition-all">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-10 h-10 flex items-center justify-center bg-white rounded-lg shadow-sm border border-gray-100">
+                                        <i class="far fa-moon text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-800">Dark Mode</h4>
+                                        <p class="text-xs text-gray-500">Easy on the eyes</p>
+                                    </div>
+                                </div>
+                                <div id="darkRadio" class="w-5 h-5 rounded-full border-2 border-gray-300 bg-white"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Sticky Save Button -->
+                    <div class="sticky bottom-0 bg-[#f8f9fa] py-6 border-t border-gray-200 mt-10 lg:static lg:bg-transparent lg:border-none lg:pt-2 flex justify-end">
+                        <button id="saveBtn" onclick="handleSave()" class="bg-[#4f9e31] hover:bg-[#438a29] text-white px-10 py-3.5 rounded-xl font-bold flex items-center space-x-3 shadow-lg shadow-green-200 transition-all active:scale-95 w-full md:w-auto justify-center">
+                            <i id="saveIcon" class="fas fa-save"></i>
+                            <i id="loadingIcon" class="fas fa-circle-notch fa-spin hidden"></i>
+                            <span id="btnText">Save Settings</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+     <!-- Success Notification -->
+    <div id="toast" class="fixed bottom-10 left-1/2 -translate-x-1/2 z-[100] bg-gray-800 text-white px-6 py-4 rounded-2xl shadow-2xl flex items-center space-x-4 opacity-0 pointer-events-none transition-all duration-500 ease-out">
+        <div class="bg-green-500 p-1.5 rounded-full">
+            <i class="fas fa-check text-xs"></i>
+        </div>
+        <span class="font-medium">Settings saved successfully!</span>
+    </div>
+    <script src="./Assets/js/settings.js"></script>
+    </body>
+</html>

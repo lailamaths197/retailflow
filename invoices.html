@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoices</title>
+   
+<!--Bootstrap icons-->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-[#F3F4F6] font-sans">
+
+    <!-- Mobile Top Navbar -->
+    <div class="md:hidden flex items-center justify-between p-4 bg-white border-b border-gray-200">
+        <div class="flex items-center gap-2">
+            <div class="bg-[#4CAF50] p-1.5 rounded-lg text-white">
+               <i class="bi bi-cart3 text-white text-2xl"></i>
+            </div>
+            <span class="font-bold text-gray-800">RetailFlow</span>
+        </div>
+        <button id="menuBtn" class="p-2 text-gray-900 hover:bg-gray-100 rounded-lg text-2xl">
+            <i class="bi bi-list"></i>
+        </button>
+    </div>
+
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar Overlay (Mobile) -->
+        <div id="overlay" class="fixed inset-0 bg-black/40 z-40 hidden md:hidden"></div>
+
+        <!-- SIDEBAR -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-white flex flex-col border-r border-gray-200 transform -translate-x-full transition-transform duration-300 ease-in-out md:translate-x-0 md:static md:inset-0">
+            <!-- Logo Section -->
+            <div class="p-6 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="bg-[#4CAF50] p-2 rounded-lg text-white">
+                      <i class="bi bi-cart3 text-white text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-800 leading-none">RetailFlow</h1>
+                        <p class="text-[10px] text-gray-500">Smart retail billing</p>
+                    </div>
+                </div>
+                <!-- Close btn for Mobile -->
+                <button id="closeBtn" class="md:hidden p-2 text-gray-400 text-2xl">
+                    <i class="bi bi-x"></i>
+                </button>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="flex-1 px-4 mt-4 space-y-2 overflow-y-auto">
+                <a href="index.html" class="flex gap-3 items-center px-4 py-3 text-gray-500 hover:rounded-lg hover:bg-[#4CAF50] hover:text-white transition-all pl-8">
+                   <i class="bi bi-columns-gap text-2xl"></i>
+                    <span class="font-medium">Dashboard</span>
+                </a>
+                <a href="products.html" class="flex gap-3 items-center px-4 py-3 text-gray-500 hover:rounded-lg hover:bg-[#4CAF50] hover:text-white transition-all pl-8">
+                   <i class="bi bi-box-seam text-2xl"></i>
+                    <span class="font-medium">Products</span>
+                </a>
+                <a href="customers.html" class="flex gap-3 items-center px-4 py-3 text-gray-500 hover:rounded-lg hover:bg-[#4CAF50] hover:text-white transition-all pl-8">
+                   <i class="bi bi-people text-2xl"></i>
+                    <span class="font-medium">Customers</span>
+                </a>
+                <a href="billings.html" class="flex gap-3 items-center px-4 py-3 text-gray-500 hover:rounded-lg hover:bg-[#4CAF50] hover:text-white transition-all pl-8">
+                   <i class="bi bi-coin text-2xl"></i>
+                    <span class="font-medium">Billing</span>
+                </a>
+                <a href="invoices.html" class="flex gap-3 items-center px-4 py-3 bg-[#4CAF50] text-white rounded-lg pl-8">
+                  <i class="bi bi-receipt text-2xl"></i>
+                    <span class="font-medium">Invoices</span>
+                </a>
+                <a href="settings.html" class="flex gap-3 items-center px-4 py-3 text-gray-500 hover:rounded-lg hover:bg-[#4CAF50] hover:text-white transition-all pl-8">
+                   <i class="bi bi-gear text-2xl"></i>
+                    <span class="font-medium">Settings</span>
+                </a>
+            </nav>
+
+            <!-- Bottom Profile -->
+            <div class="p-6 border-t border-gray-100 flex items-center gap-3">
+                <div class="w-10 h-10 bg-[#4CAF50] rounded-full flex items-center justify-center">
+                    <h1 class="font-semibold text-white">RS</h1>
+                </div>
+                <div class="min-w-0">
+                    <p class="text-sm font-bold text-gray-800 truncate">Retail Shop</p>
+                    <p class="text-xs text-gray-500">Owner</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT AREA (Placeholder) -->
+        <main class="flex-1 flex flex-col min-w-0 overflow-hidden">
+        
+        <!-- Mobile Header -->
+        <header class="md:hidden bg-white p-4 border-b flex justify-between items-center shadow-sm">
+            <button onclick="toggleSidebar()" class="text-[#4CAF50] text-xl p-2"><i class="fas fa-bars"></i></button>
+            <h2 class="font-bold text-gray-800">Invoices</h2>
+            <div class="w-10"></div>
+        </header>
+
+        <!-- Content Area -->
+        <div class="flex-1 overflow-y-auto custom-scrollbar p-4 md:p-8">
+            <header class="mb-8">
+                <h2 class="text-2xl font-bold text-gray-800">Invoices</h2>
+                <p class="text-sm text-gray-500">Manage your customer billing history</p>
+            </header>
+
+            <!-- Search Section -->
+            <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm mb-8">
+                <div class="relative max-w-2xl mx-auto">
+                    <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                    <input type="text" id="searchInput" onkeyup="filterInvoices()" placeholder="Search by customer or invoice ID" 
+                           class="w-full pl-12 pr-4 py-4 bg-white border border-gray-200 rounded-xl outline-none focus:border-[#4CAF50] transition-all shadow-sm">
+                </div>
+            </div>
+
+            <!-- Responsive Table Container -->
+            <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+                
+                <!-- DESKTOP TABLE -->
+                <table class="w-full text-left hidden md:table">
+                    <thead class="bg-[#D1E7DD] text-gray-700">
+                        <tr>
+                            <th class="py-4 px-6 font-bold uppercase text-[10px] tracking-wider">Invoice ID</th>
+                            <th class="py-4 px-6 font-bold uppercase text-[10px] tracking-wider">Customer</th>
+                            <th class="py-4 px-6 font-bold uppercase text-[10px] tracking-wider text-center">Amount</th>
+                            <th class="py-4 px-6 font-bold uppercase text-[10px] tracking-wider text-center">Date</th>
+                            <th class="py-4 px-6 font-bold uppercase text-[10px] tracking-wider text-center">Status</th>
+                            <th class="py-4 px-6 font-bold uppercase text-[10px] tracking-wider text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="desktopTableBody" class="divide-y divide-gray-100">
+                        <!-- Rows Injected by JS -->
+                    </tbody>
+                </table>
+
+                <!-- MOBILE CARDS -->
+                <div id="mobileCardList" class="md:hidden divide-y divide-gray-100 gap-4">
+                    <!-- Cards Injected by JS -->
+                </div>
+
+                <!-- Empty State -->
+                <div id="emptyState" class="hidden py-20 text-center text-gray-400">
+                    <i class="fas fa-search text-4xl mb-4"></i>
+                    <p>No invoices found matching your search.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+    </div>
+    <script src="./Assets/js/invoices.js"></script>
+    </body>
+</html>

@@ -1,0 +1,5 @@
+[
+  { "id": 1, "name": "John Doe", "phone": "98765-43210", "email": "john@example.com", "spent": "₹45,280" },
+  { "id": 2, "name": "Jane Smith", "phone": "88776-55443", "email": "jane@gmail.com", "spent": "₹32,150" },
+  { "id": 3, "name": "Rahul Kumar", "phone": "99887-76655", "email": "rahul@work.in", "spent": "₹12,400" }
+]

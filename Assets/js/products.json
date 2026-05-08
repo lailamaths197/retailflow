@@ -1,0 +1,6 @@
+[
+    { "name": "Rice (1kg)", "sku": "RIC001","price": "85", "stock": 150, "gst": "5%" },
+    { "name": "Milk (1L)", "sku": "MLK001", "price": "65", "stock": 80, "gst": "5%" },
+    { "name": "Bread", "sku": "BRD001", "price": "40", "stock": 120, "gst": "5%" },
+    { "name": "Tea Powder", "sku": "TEA001", "price": "180", "stock": 65, "gst": "12%" }
+]
